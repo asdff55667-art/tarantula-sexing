@@ -456,27 +456,27 @@ a{color:var(--accent)}
   <section class="card" aria-label="範例說明圖">
     <h2>範例說明</h2>
     <h3>位置示意（自繪，非實物）</h3>
-    <svg class="diagram" viewBox="0 0 520 565" role="img" aria-label="蛻皮腹部內側示意：頭胸部在上方，靠近頭胸部的第一對前書肺以黃色圓點一與二標示，兩片之間是生殖溝，母蛛儲精囊由生殖溝基部朝頭胸部方向延伸，下方的後書肺不要標">
+    <svg class="diagram" viewBox="0 42 520 523" role="img" aria-label="蛻皮腹部內側示意：頭胸部方向朝上，靠近頭胸部的第一對前書肺以黃色圓點一與二標示，兩片之間是生殖溝，母蛛儲精囊由生殖溝基部朝頭胸部方向延伸，下方的後書肺不要標">
       <defs>
         <radialGradient id="diag-abdomen" cx="50%" cy="38%" r="75%">
-          <stop offset="0%" stop-color="#e2c491"/>
-          <stop offset="55%" stop-color="#c69f66"/>
-          <stop offset="100%" stop-color="#9a7443"/>
+          <stop offset="0%" stop-color="#f3ddba"/>
+          <stop offset="55%" stop-color="#e3c294"/>
+          <stop offset="100%" stop-color="#c9a26e"/>
         </radialGradient>
         <radialGradient id="diag-lung" cx="50%" cy="42%" r="72%">
-          <stop offset="0%" stop-color="#f2e3ba"/>
-          <stop offset="70%" stop-color="#ddc48d"/>
-          <stop offset="100%" stop-color="#bd9a58"/>
+          <stop offset="0%" stop-color="#fbf0d2"/>
+          <stop offset="70%" stop-color="#f0dcb0"/>
+          <stop offset="100%" stop-color="#dec08e"/>
         </radialGradient>
         <linearGradient id="diag-sperm" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0%" stop-color="#8a5527"/>
-          <stop offset="55%" stop-color="#bd843f"/>
-          <stop offset="100%" stop-color="#e0aa5e"/>
+          <stop offset="0%" stop-color="#b07a42"/>
+          <stop offset="55%" stop-color="#d29c58"/>
+          <stop offset="100%" stop-color="#eec07e"/>
         </linearGradient>
         <pattern id="diag-pores" width="27" height="27" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
-          <circle cx="6" cy="7" r="1.7" fill="#2e1f12" opacity=".38"/>
-          <circle cx="19" cy="18" r="1.3" fill="#2e1f12" opacity=".3"/>
-          <path d="M13 4 l3 -3 M22 24 l3 -3" stroke="#2e1f12" stroke-width="1.1" opacity=".28" stroke-linecap="round"/>
+          <circle cx="6" cy="7" r="1.5" fill="#8a6a44" opacity=".26"/>
+          <circle cx="19" cy="18" r="1.2" fill="#8a6a44" opacity=".2"/>
+          <path d="M13 4 l3 -3 M22 24 l3 -3" stroke="#8a6a44" stroke-width="1.1" opacity=".18" stroke-linecap="round"/>
         </pattern>
         <clipPath id="diag-abdomen-clip">
           <path d="M260 98 C200 104 148 150 132 232 C118 305 128 405 172 472 C205 522 315 522 348 472 C392 405 402 305 388 232 C372 150 320 104 260 98 Z"/>
@@ -495,22 +495,9 @@ a{color:var(--accent)}
         <path d="M14 60 Q32 40 56 50 M8 86 Q40 58 80 66"/>
       </g>
 
-      <!-- cephalothorax hint + leg bases -->
-      <g stroke="#6d4c28" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
-        <path d="M210 84 L160 44 L118 52"/>
-        <path d="M200 96 L138 74 L98 92"/>
-        <path d="M198 108 L132 108 L96 134"/>
-        <path d="M310 84 L360 44 L402 52"/>
-        <path d="M320 96 L382 74 L422 92"/>
-        <path d="M322 108 L388 108 L424 134"/>
-      </g>
-      <ellipse cx="260" cy="92" rx="70" ry="29" fill="#7a5a36"/>
-      <path d="M202 84 Q260 62 318 84 M214 100 Q260 82 306 100" fill="none" stroke="#8a6844" stroke-width="3" opacity=".8"/>
-      <path d="M238 96 L282 96 L276 122 L244 122 Z" fill="#a37c4c"/>
-
-      <!-- abdomen, inner side -->
+      <!-- abdomen, inner side only (no cephalothorax / legs drawn) -->
       <path d="M260 98 C200 104 148 150 132 232 C118 305 128 405 172 472 C205 522 315 522 348 472 C392 405 402 305 388 232 C372 150 320 104 260 98 Z"
-            fill="url(#diag-abdomen)" stroke="#6d4c24" stroke-width="3.5"/>
+            fill="url(#diag-abdomen)" stroke="#a37c4c" stroke-width="4" stroke-linejoin="round"/>
       <g clip-path="url(#diag-abdomen-clip)">
         <rect x="110" y="90" width="300" height="445" fill="url(#diag-pores)"/>
         <ellipse cx="218" cy="210" rx="105" ry="150" fill="#ffffff" opacity=".07"/>
@@ -526,13 +513,13 @@ a{color:var(--accent)}
       <!-- posterior book lungs (muted: do not mark) -->
       <g opacity=".78">
         <g transform="translate(192 438) rotate(-11)">
-          <path d="M-50 0 Q0 -27 50 0 Q0 27 -50 0 Z" fill="#c2af87" stroke="#6d5a38" stroke-width="2.2" stroke-dasharray="6 5"/>
+          <path d="M-50 0 Q0 -27 50 0 Q0 27 -50 0 Z" fill="#e0d0ab" stroke="#a68d5f" stroke-width="2.2" stroke-dasharray="6 5"/>
           <g fill="none" stroke="#7c683f" stroke-width="2" opacity=".55">
             <path d="M-30 -13 Q-24 0 -30 13 M-15 -17 Q-9 0 -15 17 M0 -18 Q6 0 0 18 M15 -17 Q21 0 15 17 M30 -13 Q36 0 30 13"/>
           </g>
         </g>
         <g transform="translate(328 438) rotate(11)">
-          <path d="M-50 0 Q0 -27 50 0 Q0 27 -50 0 Z" fill="#c2af87" stroke="#6d5a38" stroke-width="2.2" stroke-dasharray="6 5"/>
+          <path d="M-50 0 Q0 -27 50 0 Q0 27 -50 0 Z" fill="#e0d0ab" stroke="#a68d5f" stroke-width="2.2" stroke-dasharray="6 5"/>
           <g fill="none" stroke="#7c683f" stroke-width="2" opacity=".55">
             <path d="M-30 -13 Q-24 0 -30 13 M-15 -17 Q-9 0 -15 17 M0 -18 Q6 0 0 18 M15 -17 Q21 0 15 17 M30 -13 Q36 0 30 13"/>
           </g>
@@ -542,50 +529,50 @@ a{color:var(--accent)}
       <!-- anterior book lungs -->
       <g transform="translate(186 242) rotate(-13)">
         <path d="M-58 6 Q0 -24 58 6 Q0 36 -58 6 Z" fill="#000000" opacity=".18"/>
-        <path d="M-58 0 Q0 -31 58 0 Q0 31 -58 0 Z" fill="url(#diag-lung)" stroke="#7c5a24" stroke-width="2.6"/>
+        <path d="M-58 0 Q0 -31 58 0 Q0 31 -58 0 Z" fill="url(#diag-lung)" stroke="#b08a52" stroke-width="2.6"/>
         <path d="M-47 0 Q0 -23 47 0 Q0 23 -47 0 Z" fill="none" stroke="#b98d45" stroke-width="1.8" opacity=".65"/>
         <g fill="none" stroke="#a97c35" stroke-width="2.2" opacity=".6">
           <path d="M-36 -15 Q-30 0 -36 15 M-24 -20 Q-18 0 -24 20 M-12 -22 Q-6 0 -12 22 M12 -22 Q18 0 12 22 M24 -20 Q30 0 24 20 M36 -15 Q42 0 36 15"/>
         </g>
-        <path d="M-42 8 Q0 18 42 8" fill="none" stroke="#6d4c1d" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+        <path d="M-42 8 Q0 18 42 8" fill="none" stroke="#a37c4c" stroke-width="3" opacity=".65" stroke-linecap="round"/>
       </g>
       <g transform="translate(334 242) rotate(13)">
         <path d="M-58 6 Q0 -24 58 6 Q0 36 -58 6 Z" fill="#000000" opacity=".18"/>
-        <path d="M-58 0 Q0 -31 58 0 Q0 31 -58 0 Z" fill="url(#diag-lung)" stroke="#7c5a24" stroke-width="2.6"/>
+        <path d="M-58 0 Q0 -31 58 0 Q0 31 -58 0 Z" fill="url(#diag-lung)" stroke="#b08a52" stroke-width="2.6"/>
         <path d="M-47 0 Q0 -23 47 0 Q0 23 -47 0 Z" fill="none" stroke="#b98d45" stroke-width="1.8" opacity=".65"/>
         <g fill="none" stroke="#a97c35" stroke-width="2.2" opacity=".6">
           <path d="M-36 -15 Q-30 0 -36 15 M-24 -20 Q-18 0 -24 20 M-12 -22 Q-6 0 -12 22 M12 -22 Q18 0 12 22 M24 -20 Q30 0 24 20 M36 -15 Q42 0 36 15"/>
         </g>
-        <path d="M-42 8 Q0 18 42 8" fill="none" stroke="#6d4c1d" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+        <path d="M-42 8 Q0 18 42 8" fill="none" stroke="#a37c4c" stroke-width="3" opacity=".65" stroke-linecap="round"/>
       </g>
 
       <!-- epigastric furrow -->
-      <path d="M174 300 Q260 326 346 300" fill="none" stroke="#2e1c0c" stroke-width="6" stroke-linecap="round" opacity=".85"/>
-      <path d="M174 308 Q260 334 346 308" fill="none" stroke="#e8cf9e" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+      <path d="M174 300 Q260 326 346 300" fill="none" stroke="#7a5a36" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+      <path d="M174 308 Q260 334 346 308" fill="none" stroke="#f3e0ba" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
 
-      <!-- spermatheca: paired lobes, fused base, rising from the furrow -->
-      <g stroke="#5f3a16" stroke-width="2.6">
-        <path d="M258 304 C228 296 214 250 222 210 C228 180 248 166 256 186 C263 204 262 258 260 304 Z" fill="url(#diag-sperm)"/>
-        <path d="M262 304 C292 296 306 250 298 210 C292 180 272 166 264 186 C257 204 258 258 260 304 Z" fill="url(#diag-sperm)"/>
-        <ellipse cx="260" cy="303" rx="33" ry="14" fill="#9c652e"/>
+      <!-- spermatheca: short, rounded paired lobes, fused base, rising from the furrow -->
+      <g stroke="#8a5f30" stroke-width="2.6" stroke-linejoin="round">
+        <path d="M258 304 C233 297 221 264 227 236 C231 212 247 200 254 214 C261 228 262 264 260 304 Z" fill="url(#diag-sperm)"/>
+        <path d="M262 304 C287 297 299 264 293 236 C289 212 273 200 266 214 C259 228 258 264 260 304 Z" fill="url(#diag-sperm)"/>
+        <ellipse cx="260" cy="303" rx="33" ry="14" fill="#c08a4c"/>
       </g>
-      <g fill="none" stroke="#6d421c" stroke-width="1.9" opacity=".55">
-        <path d="M238 198 C233 230 236 264 246 292 M248 190 C244 226 246 262 253 294"/>
-        <path d="M282 198 C287 230 284 264 274 292 M272 190 C276 226 274 262 267 294"/>
+      <g fill="none" stroke="#8a5f30" stroke-width="1.9" stroke-linecap="round" opacity=".45">
+        <path d="M239 226 C235 250 238 274 246 292 M249 218 C246 246 248 272 253 294"/>
+        <path d="M281 226 C285 250 282 274 274 292 M271 218 C274 246 272 272 267 294"/>
       </g>
-      <ellipse cx="238" cy="208" rx="6" ry="20" fill="#ffffff" opacity=".3" transform="rotate(8 238 208)"/>
-      <ellipse cx="282" cy="208" rx="6" ry="20" fill="#ffffff" opacity=".3" transform="rotate(-8 282 208)"/>
+      <ellipse cx="239" cy="234" rx="6" ry="15" fill="#ffffff" opacity=".35" transform="rotate(8 239 234)"/>
+      <ellipse cx="281" cy="234" rx="6" ry="15" fill="#ffffff" opacity=".35" transform="rotate(-8 281 234)"/>
 
       <!-- marking points -->
       <g font-size="15" font-weight="800" text-anchor="middle">
-        <circle cx="186" cy="242" r="14" fill="#f0b93e" stroke="#3a2a10" stroke-width="2.6"/>
+        <circle cx="186" cy="242" r="14" fill="#f0b93e" stroke="#8a6a30" stroke-width="2.6"/>
         <text x="186" y="248" fill="#2b1d05">1</text>
-        <circle cx="334" cy="242" r="14" fill="#f0b93e" stroke="#3a2a10" stroke-width="2.6"/>
+        <circle cx="334" cy="242" r="14" fill="#f0b93e" stroke="#8a6a30" stroke-width="2.6"/>
         <text x="334" y="248" fill="#2b1d05">2</text>
       </g>
 
       <!-- spinnerets -->
-      <g fill="#5d4128" stroke="#33220f" stroke-width="2">
+      <g fill="#a37c4c" stroke="#7a5a36" stroke-width="2">
         <path d="M238 516 C240 536 246 548 254 552 C258 538 256 526 252 516 Z"/>
         <path d="M282 516 C280 536 274 548 266 552 C262 538 264 526 268 516 Z"/>
       </g>
@@ -594,7 +581,7 @@ a{color:var(--accent)}
       <g stroke="currentColor" stroke-width="1.8" opacity=".55" fill="none">
         <path d="M110 196 L158 220"/>
         <path d="M410 196 L362 220"/>
-        <path d="M260 150 L260 166"/>
+        <path d="M260 150 L260 194"/>
         <path d="M260 336 L260 322"/>
         <path d="M212 482 L200 464"/>
         <path d="M308 482 L320 464"/>
@@ -602,8 +589,8 @@ a{color:var(--accent)}
 
       <!-- labels -->
       <g font-size="17" font-weight="700" text-anchor="middle" fill="currentColor">
-        <rect x="178" y="10" width="164" height="35" rx="17" fill="var(--card)" stroke="var(--line)"/>
-        <text x="260" y="34">頭胸部方向 ↑</text>
+        <rect x="178" y="48" width="164" height="35" rx="17" fill="var(--card)" stroke="var(--line)"/>
+        <text x="260" y="72">頭胸部方向 ↑</text>
         <rect x="182" y="114" width="156" height="35" rx="17" fill="var(--card)" stroke="var(--accent)"/>
         <text x="260" y="138">儲精囊（母蛛）</text>
         <rect x="38" y="160" width="144" height="35" rx="17" fill="var(--card)" stroke="var(--line)"/>
@@ -618,7 +605,7 @@ a{color:var(--accent)}
     </svg>
     <ul class="diagram-legend">
       <li><span class="swatch" style="background:#f0b93e"></span><span><strong>黃色圓點 1、2</strong>就是要標的位置：靠近頭胸部的<strong>第一對</strong>前書肺中心。</span></li>
-      <li><span class="swatch" style="background:#bd843f"></span><span><strong>儲精囊（母蛛）</strong>由生殖溝基部朝頭胸部方向向內延伸；圖中是基部融合的一對，判讀重點是它是否明確連到生殖溝基部。</span></li>
+      <li><span class="swatch" style="background:#d29c58"></span><span><strong>儲精囊（母蛛）</strong>由生殖溝基部朝頭胸部方向向內延伸；圖中是基部融合的一對，判讀重點是它是否明確連到生殖溝基部。</span></li>
       <li><span class="swatch" style="background:#ddc48d"></span><span><strong>生殖溝</strong>是兩片前書肺之間的橫溝，儲精囊的基部就在這條溝上。</span></li>
       <li><span class="swatch" style="background:#b3a07c"></span><span><strong>後書肺</strong>在更下方（虛線框），<strong>不要標這一對</strong>。</span></li>
     </ul>
@@ -626,7 +613,7 @@ a{color:var(--accent)}
       <figure class="variant" style="margin:0">
         <svg viewBox="0 0 100 84" role="img" aria-label="一對分開的儲精囊示意">
           <path d="M12 68 Q50 78 88 68" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/>
-          <g fill="#bd843f" stroke="#5f3a16" stroke-width="2.2">
+          <g fill="#d29c58" stroke="#8a5f30" stroke-width="2.2">
             <path d="M36 68 C24 58 22 34 28 20 C32 10 42 10 44 22 C46 38 44 58 40 68 Z"/>
             <path d="M64 68 C76 58 78 34 72 20 C68 10 58 10 56 22 C54 38 56 58 60 68 Z"/>
           </g>
@@ -636,10 +623,10 @@ a{color:var(--accent)}
       <figure class="variant" style="margin:0">
         <svg viewBox="0 0 100 84" role="img" aria-label="基部融合的儲精囊示意">
           <path d="M12 68 Q50 78 88 68" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/>
-          <g fill="#bd843f" stroke="#5f3a16" stroke-width="2.2">
+          <g fill="#d29c58" stroke="#8a5f30" stroke-width="2.2">
             <path d="M48 68 C32 60 28 36 34 20 C38 10 48 11 50 24 C52 40 52 58 50 68 Z"/>
             <path d="M52 68 C68 60 72 36 66 20 C62 10 52 11 50 24 C48 40 48 58 50 68 Z"/>
-            <ellipse cx="50" cy="67" rx="15" ry="6" fill="#9c652e"/>
+            <ellipse cx="50" cy="67" rx="15" ry="6" fill="#c08a4c"/>
           </g>
         </svg>
         <figcaption>基部融合</figcaption><p>共用同一基部</p>
@@ -647,7 +634,7 @@ a{color:var(--accent)}
       <figure class="variant" style="margin:0">
         <svg viewBox="0 0 100 84" role="img" aria-label="分葉型儲精囊示意">
           <path d="M12 68 Q50 78 88 68" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/>
-          <g fill="#bd843f" stroke="#5f3a16" stroke-width="2.2">
+          <g fill="#d29c58" stroke="#8a5f30" stroke-width="2.2">
             <path d="M46 68 C34 62 26 50 28 40 C20 34 22 22 30 20 C30 10 42 8 45 17 C52 13 58 20 54 27 C60 34 56 44 50 46 C54 56 52 65 48 68 Z"/>
             <path d="M54 68 C66 62 74 50 72 40 C80 34 78 22 70 20 C70 10 58 8 55 17 C48 13 42 20 46 27 C40 34 44 44 50 46 C46 56 48 65 52 68 Z" opacity=".85"/>
           </g>
