@@ -443,16 +443,6 @@ a{color:var(--accent)}
     </div>
   </section>
 
-  <section class="card" aria-label="資料庫統整">
-    <h2>資料庫統整（本機備份）</h2>
-    <p id="aggSummary" aria-live="polite">已加入 0 筆。</p>
-    <div class="toolbar">
-      <button type="button" id="exportJson">匯出 JSON（含照片）</button>
-      <button type="button" id="exportCsv">匯出 CSV</button>
-    </div>
-    <p class="small muted" style="margin:0">勾選同意加入資料庫者，選完紋理按「確認送出」後，完整一筆才會送給管理者統整；未勾選、或沒按確認，都不送出。這裡保留本機備份，送出失敗時可匯出交給管理者。</p>
-  </section>
-
   <section class="card" aria-label="範例說明圖">
     <h2>範例說明</h2>
     <h3>位置示意（自繪，非實物）</h3>
@@ -708,7 +698,7 @@ a{color:var(--accent)}
   </details>
   <details>
     <summary>照片會被上傳或保存嗎？</summary>
-    <p>選檔、檢查、定位、放大都在本機完成。未勾選同意時不送出、不保存；勾選後，你選完紋理（看見／未看到／看不清）再按「確認送出」，才會送出一筆完整資料給管理者統整（裁切照片、解析特徵、品質、標點與你的選擇，不含檔名）。沒按確認就不送出；送出失敗會在確認按鈕下方提示、不影響判讀，可再按一次確認或匯出本機備份。</p>
+    <p>選檔、檢查、定位、放大都在本機完成。未勾選同意時不送出、不保存；勾選後，你選完紋理（看見／未看到／看不清）再按「確認送出」，才會送出一筆完整資料給管理者統整（裁切照片、解析特徵、品質、標點與你的選擇，不含檔名）。沒按確認就不送出；送出失敗會在確認按鈕下方提示、不影響判讀，可再按一次確認重送，或用確認按鈕下方的連結改以 Google 表單手動送出。</p>
   </details>
 
   <iframe name="formSink" id="formSink" title="送出結果" aria-hidden="true" tabindex="-1"
@@ -1889,7 +1879,6 @@ el('consentCheck').addEventListener('change', function(){
     if(currentRecordId && !confirmedSent){
       records = records.filter(function(r){ return r.id !== currentRecordId; });
       currentRecordId = null;
-      renderRecords();
     }
     if(img) el('imageNote').textContent = confirmedSent
       ? '已取消同意；先前按確認送出的資料無法從本頁撤回，之後不會再送出。'
@@ -1927,10 +1916,6 @@ function esc(v){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
   });
 }
-function renderRecords(){
-  el('aggSummary').textContent = '已加入 ' + records.length + ' 筆。';
-}
-
 /* Big-data direction: consenting uploads are recorded automatically from
    the analysis itself — photo, verdict, feature strengths (texture /
    symmetry / base continuity / sac-like region), quality checks, book-lung
@@ -1986,7 +1971,6 @@ function syncAutoRecord(){
     rec = data;
   }
   if(!externalRecordId) externalRecordId = rec.id;
-  renderRecords();
   updateConfirmUI(); /* nothing leaves the page until 確認送出 is pressed */
 }
 
@@ -2133,7 +2117,7 @@ function showManualLink(payload){
   var meta = {};
   Object.keys(payload).forEach(function(k){ meta[k] = payload[k]; });
   meta.photo = '';
-  meta.photoNote = '手動表單送出，照片未附；請另以本機備份匯出交給管理者';
+  meta.photoNote = '手動表單送出，照片未附';
   var a = el('manualSendLink');
   a.href = FORM_URL.replace(/\/formResponse$/, '/viewform') +
     '?usp=pp_url&' + FORM_ENTRY + '=' + encodeURIComponent(JSON.stringify(meta));
@@ -2249,45 +2233,6 @@ el('nextOne').addEventListener('click', function(){
   el('photo').click();
 });
 
-function download(name, content, type){
-  var blob = new Blob([content], {type:type});
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-}
-function stamp(){
-  var d = new Date();
-  function z(n){ return (n<10?'0':'') + n; }
-  return d.getFullYear() + z(d.getMonth()+1) + z(d.getDate()) + '-' +
-         z(d.getHours()) + z(d.getMinutes());
-}
-el('exportJson').addEventListener('click', function(){
-  if(!records.length){ el('aggSummary').textContent = '已加入 0 筆，沒有可匯出的資料。'; return; }
-  download('spermatheca-records-' + stamp() + '.json',
-    JSON.stringify({exportedAt:new Date().toISOString(),
-      note:'使用者同意加入資料庫之本機統整匯出；features 為解析特徵強度 0-100（非機率），photo 為縮小版 JPEG data URL。',
-      records:records}, null, 2), 'application/json');
-});
-el('exportCsv').addEventListener('click', function(){
-  if(!records.length){ el('aggSummary').textContent = '已加入 0 筆，沒有可匯出的資料。'; return; }
-  function cell(v){ return '"' + String(v == null ? '' : v).replace(/"/g,'""') + '"'; }
-  var rows = [['id','time','fileName','imageSize','autoResult','manualResult','verdict',
-               'centralTexture','symmetry','baseContinuity','sacLikeRegion',
-               'qualitySummary','point1','point2']];
-  records.forEach(function(r){
-    var f = r.features || {};
-    function pt(p){ return p ? p.x + ',' + p.y : ''; }
-    rows.push([r.id,r.time,r.fileName,r.imageSize,r.autoResult,r.manualResult,r.verdict,
-               f.centralTexture,f.symmetry,f.baseContinuity,f.sacLikeRegion,
-               r.qualitySummary,pt(r.points[0]),pt(r.points[1])]);
-  });
-  download('spermatheca-records-' + stamp() + '.csv',
-    '\ufeff' + rows.map(function(r){ return r.map(cell).join(','); }).join('\r\n'),
-    'text/csv;charset=utf-8');
-});
-renderRecords();
 </script>
 </body>
 </html>
