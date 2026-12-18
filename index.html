@@ -12,8 +12,7 @@
   --forest:#2e4a38; --forest-ink:#fff; --accent:#b7791f; --accent-soft:#f3e5c8;
   --ok:#2e6b3e; --ok-bg:#e6f0e4; --warn:#8a5a12; --warn-bg:#f7ecd4;
   --bad:#7a3a2b; --bad-bg:#f3e2dc; --stage:#ece5d6;
-  --rain-sky:#e9e2c8; --rain-far:#8aa07a; --rain-mid:#4f6b4a; --rain-near:#2e4a38;
-  --rain-leaf:#5d7d52; --rain-vine:#6b7a45; --rain-spider:#2b2118;
+  --rain-leaf:#4f6b4a; --rain-vine:#6b7a45; --rain-spider:#2b2118; --rain-opacity:.13;
   --watermark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22380%22%20height%3D%22240%22%3E%3Ctext%20x%3D%22190%22%20y%3D%22125%22%20font-family%3D%22sans-serif%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20letter-spacing%3D%223%22%20fill%3D%22%232e4a38%22%20fill-opacity%3D%220.10%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-24%20190%20120%29%22%3EWei%E7%9A%84%E8%9C%98%E8%9B%9B%E6%97%A5%E8%A8%98%3C%2Ftext%3E%3C%2Fsvg%3E");
 }
 @media (prefers-color-scheme: dark){
@@ -22,8 +21,7 @@
     --forest:#7fb08c; --forest-ink:#14231a; --accent:#e0a83e; --accent-soft:#3a2f18;
     --ok:#9fd3a8; --ok-bg:#1e3324; --warn:#ecc27a; --warn-bg:#38300f;
     --bad:#e8a58c; --bad-bg:#38241c; --stage:#2a2620;
-    --rain-sky:#232b1e; --rain-far:#3c4f38; --rain-mid:#2c4230; --rain-near:#16241a;
-    --rain-leaf:#49684a; --rain-vine:#5a6b3f; --rain-spider:#0f0c08;
+    --rain-leaf:#7fb08c; --rain-vine:#8aa07a; --rain-spider:#efe9dc; --rain-opacity:.15;
     --watermark:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22380%22%20height%3D%22240%22%3E%3Ctext%20x%3D%22190%22%20y%3D%22125%22%20font-family%3D%22sans-serif%22%20font-size%3D%2230%22%20font-weight%3D%22700%22%20letter-spacing%3D%223%22%20fill%3D%22%23efe9dc%22%20fill-opacity%3D%220.09%22%20text-anchor%3D%22middle%22%20transform%3D%22rotate%28-24%20190%20120%29%22%3EWei%E7%9A%84%E8%9C%98%E8%9B%9B%E6%97%A5%E8%A8%98%3C%2Ftext%3E%3C%2Fsvg%3E");
   }
 }
@@ -32,7 +30,7 @@ html,body{overflow-anchor:none}
 body{margin:0;background:var(--bg);background-image:var(--watermark);color:var(--ink);
   font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
-.wrap{width:min(56rem,100% - 2rem);margin:0 auto}
+.wrap{width:min(56rem,100% - 2rem);margin:0 auto;position:relative;z-index:1}
 header{padding:1.6rem 0 .4rem}
 h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.2;margin:.2rem 0 .5rem;font-weight:800;letter-spacing:.01em}
 .lede{color:var(--muted);max-width:44ch;margin:0}
@@ -40,7 +38,7 @@ h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.2;margin:.2rem 0 .5rem;font-
   border-radius:.8rem;padding:.8rem 1rem;margin:1.1rem 0 0;font-size:.95rem}
 .rule b{color:var(--accent);flex:none}
 main{padding:1.2rem 0 2.5rem}
-.card{background:var(--card);background-image:var(--watermark);border:1px solid var(--line);border-radius:1.1rem;padding:1.1rem;margin-bottom:1rem}
+.card{background:color-mix(in srgb,var(--card) 93%,transparent);background-image:var(--watermark);border:1px solid var(--line);border-radius:1.1rem;padding:1.1rem;margin-bottom:1rem}
 h2{font-size:1.25rem;margin:0 0 .6rem}
 h3{font-size:1.05rem;margin:1.1rem 0 .4rem}
 p{margin:0 0 .7rem}
@@ -180,7 +178,7 @@ figcaption a{color:inherit}
 .diagram{display:block;width:100%;height:auto;background:var(--stage);border-radius:.7rem}
 ol,ul{padding-left:1.35rem;margin:.3rem 0 .8rem}
 li{margin-bottom:.35rem}
-details{border:1px solid var(--line);border-radius:.8rem;padding:.2rem 1rem;margin-bottom:.6rem;background:var(--card);background-image:var(--watermark)}
+details{border:1px solid var(--line);border-radius:.8rem;padding:.2rem 1rem;margin-bottom:.6rem;background:color-mix(in srgb,var(--card) 93%,transparent);background-image:var(--watermark)}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 footer{color:var(--muted);font-size:.88rem;padding:0 0 2rem}
 a{color:var(--accent)}
@@ -210,15 +208,120 @@ a{color:var(--accent)}
 .rec img{width:76px;height:76px;object-fit:cover;border-radius:.55rem;flex:none}
 .rec p{margin:0;font-size:.9rem}
 .rec button{min-height:44px;margin-top:.4rem}
-/* Rainforest closing band: pure decoration under the footer text.
-   Layered leaf silhouettes, hanging vines and a spider on its thread,
-   in the page's warm muted greens; aria-hidden, never over content. */
-.rainforest{margin-top:.4rem;border:1px solid var(--line);border-radius:1.1rem;
-  overflow:hidden;line-height:0;background:var(--rain-sky)}
-.rainforest svg{display:block;width:100%;height:clamp(150px,32vw,230px)}
+/* Rainforest watermark: a faint fixed layer behind everything —
+   leaf / vine / spider silhouettes at the edges, like a watermark,
+   never a band and never over content. The diagonal
+   「Wei的蜘蛛日記」 text watermark stays on body/cards above it. */
+.rain-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:var(--rain-opacity);overflow:hidden}
+.rain-bg svg{display:block;width:100%;height:100%}
+.rain-bg .tall{display:none}
+@media (max-width:700px){.rain-bg .wide{display:none}.rain-bg .tall{display:block}}
 </style>
 </head>
 <body>
+<div class="rain-bg" aria-hidden="true">
+  <svg class="wide" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs>
+      <path id="bg-leaf" d="M0 0 C28 -52 74 -74 122 -68 C98 -24 56 6 0 0 Z"/>
+      <g id="bg-fern" fill="none" stroke-linecap="round">
+        <path d="M0 0 C-6 -42 -22 -74 -48 -96" stroke-width="5"/>
+        <path d="M0 0 C0 -48 -4 -84 -16 -112" stroke-width="5"/>
+        <path d="M0 0 C8 -46 20 -80 42 -102" stroke-width="5"/>
+        <path d="M0 0 C16 -36 38 -60 66 -74" stroke-width="4"/>
+        <path d="M0 0 C-18 -32 -42 -52 -70 -62" stroke-width="4"/>
+      </g>
+    </defs>
+    <!-- corner canopy leaves -->
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(-30 150) rotate(-52) scale(2.6)"/>
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(-10 300) rotate(-18) scale(2)"/>
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(1230 130) rotate(232) scale(2.6)"/>
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(1210 310) rotate(198) scale(2)"/>
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(-20 760) rotate(-96) scale(2.2)"/>
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(1220 780) rotate(276) scale(2.2)"/>
+    <!-- hanging vines from the top -->
+    <g fill="none" stroke="var(--rain-vine)" stroke-width="5" stroke-linecap="round">
+      <path d="M110 -6 C96 90 136 150 112 250"/>
+      <path d="M300 -6 C316 70 282 130 304 205"/>
+      <path d="M905 -6 C890 76 928 132 906 220"/>
+      <path d="M1095 -6 C1110 86 1072 156 1096 258"/>
+    </g>
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(114 92) rotate(38) scale(.55)"/>
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(118 182) rotate(158) scale(.5)"/>
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(300 76) rotate(150) scale(.52)"/>
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(902 96) rotate(24) scale(.56)"/>
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(908 178) rotate(166) scale(.48)"/>
+    <use href="#bg-leaf" fill="var(--rain-leaf)" transform="translate(1092 120) rotate(150) scale(.54)"/>
+    <!-- corner web, top left -->
+    <g stroke="var(--rain-spider)" stroke-width="2" fill="none" opacity=".7">
+      <path d="M0 0 L150 56 M0 0 L96 118 M0 0 L28 156"/>
+      <path d="M18 84 Q44 56 80 74 M10 122 Q56 84 112 94 M52 36 Q66 66 56 108"/>
+    </g>
+    <!-- spider faintly hanging, upper right -->
+    <line x1="1015" y1="-4" x2="1015" y2="150" stroke="var(--rain-spider)" stroke-width="2"/>
+    <g stroke="var(--rain-spider)" stroke-width="7" stroke-linecap="round" fill="none">
+      <path d="M1003 162 C977 146 961 128 955 106"/>
+      <path d="M1001 170 C971 164 951 152 939 132"/>
+      <path d="M1001 180 C973 182 953 192 941 210"/>
+      <path d="M1005 190 C983 202 971 218 967 238"/>
+      <path d="M1027 162 C1053 146 1069 128 1075 106"/>
+      <path d="M1029 170 C1059 164 1079 152 1091 132"/>
+      <path d="M1029 180 C1057 182 1077 192 1089 210"/>
+      <path d="M1025 190 C1047 202 1059 218 1063 238"/>
+    </g>
+    <ellipse cx="1015" cy="196" rx="27" ry="36" fill="var(--rain-spider)"/>
+    <circle cx="1015" cy="162" r="16" fill="var(--rain-spider)"/>
+    <!-- ferns along the bottom edge -->
+    <use href="#bg-fern" stroke="var(--rain-leaf)" transform="translate(150 905) scale(1.3)"/>
+    <use href="#bg-fern" stroke="var(--rain-leaf)" transform="translate(1050 905) scale(1.4)"/>
+    <use href="#bg-fern" stroke="var(--rain-leaf)" transform="translate(600 908)"/>
+  </svg>
+  <svg class="tall" viewBox="0 0 600 1000" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs>
+      <path id="bg-leaf-t" d="M0 0 C28 -52 74 -74 122 -68 C98 -24 56 6 0 0 Z"/>
+      <g id="bg-fern-t" fill="none" stroke-linecap="round">
+        <path d="M0 0 C-6 -42 -22 -74 -48 -96" stroke-width="5"/>
+        <path d="M0 0 C0 -48 -4 -84 -16 -112" stroke-width="5"/>
+        <path d="M0 0 C8 -46 20 -80 42 -102" stroke-width="5"/>
+        <path d="M0 0 C16 -36 38 -60 66 -74" stroke-width="4"/>
+        <path d="M0 0 C-18 -32 -42 -52 -70 -62" stroke-width="4"/>
+      </g>
+    </defs>
+    <use href="#bg-leaf-t" fill="var(--rain-leaf)" transform="translate(-24 170) rotate(-52) scale(2)"/>
+    <use href="#bg-leaf-t" fill="var(--rain-leaf)" transform="translate(624 150) rotate(232) scale(2)"/>
+    <use href="#bg-leaf-t" fill="var(--rain-leaf)" transform="translate(-16 560) rotate(-24) scale(1.7)"/>
+    <use href="#bg-leaf-t" fill="var(--rain-leaf)" transform="translate(616 590) rotate(204) scale(1.7)"/>
+    <use href="#bg-leaf-t" fill="var(--rain-leaf)" transform="translate(-14 880) rotate(-96) scale(1.9)"/>
+    <use href="#bg-leaf-t" fill="var(--rain-leaf)" transform="translate(614 900) rotate(276) scale(1.9)"/>
+    <g fill="none" stroke="var(--rain-vine)" stroke-width="5" stroke-linecap="round">
+      <path d="M72 -6 C58 84 96 142 74 238"/>
+      <path d="M528 -6 C542 80 506 140 528 232"/>
+    </g>
+    <use href="#bg-leaf-t" fill="var(--rain-leaf)" transform="translate(76 88) rotate(38) scale(.5)"/>
+    <use href="#bg-leaf-t" fill="var(--rain-leaf)" transform="translate(80 172) rotate(158) scale(.45)"/>
+    <use href="#bg-leaf-t" fill="var(--rain-leaf)" transform="translate(524 92) rotate(142) scale(.5)"/>
+    <use href="#bg-leaf-t" fill="var(--rain-leaf)" transform="translate(522 176) rotate(22) scale(.45)"/>
+    <g stroke="var(--rain-spider)" stroke-width="2" fill="none" opacity=".7">
+      <path d="M0 0 L118 44 M0 0 L76 92 M0 0 L22 122"/>
+      <path d="M14 66 Q34 44 62 58 M8 96 Q44 66 88 74 M40 28 Q52 52 44 84"/>
+    </g>
+    <line x1="468" y1="-4" x2="468" y2="128" stroke="var(--rain-spider)" stroke-width="2"/>
+    <g stroke="var(--rain-spider)" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M458 138 C436 124 422 108 417 90"/>
+      <path d="M456 145 C431 140 414 130 404 113"/>
+      <path d="M456 154 C433 156 416 164 406 179"/>
+      <path d="M459 162 C441 172 431 185 428 202"/>
+      <path d="M478 138 C500 124 514 108 519 90"/>
+      <path d="M480 145 C505 140 522 130 532 113"/>
+      <path d="M480 154 C503 156 520 164 530 179"/>
+      <path d="M477 162 C495 172 505 185 508 202"/>
+    </g>
+    <ellipse cx="468" cy="167" rx="23" ry="31" fill="var(--rain-spider)"/>
+    <circle cx="468" cy="138" r="14" fill="var(--rain-spider)"/>
+    <use href="#bg-fern-t" stroke="var(--rain-leaf)" transform="translate(96 1005) scale(1.2)"/>
+    <use href="#bg-fern-t" stroke="var(--rain-leaf)" transform="translate(504 1005) scale(1.3)"/>
+  </svg>
+</div>
 <header class="wrap">
   <h1>母蛛判讀：看儲精囊</h1>
   <p class="lede">上傳蛻皮內側照，網站自動檢查品質、定位兩片前書肺、放大生殖溝，並以<strong>自動解析試作</strong>圈出疑似儲精囊位置，最後由你人工確認。</p>
@@ -419,81 +522,6 @@ a{color:var(--accent)}
     style="position:absolute;width:0;height:0;border:0;visibility:hidden"></iframe>
   <footer>範例圖來源：Oneillbeck（CC0 1.0）、Hüsser 2018, ZooKeys 784（CC BY 4.0）、儲精囊特寫由 Wei 提供（物種未註明），詳見各圖說明。判讀結果僅供飼養參考，重要個體（繁殖、交易）建議再以完整蛻皮或產卵／成熟紀錄複核。</footer>
 
-  <div class="rainforest" aria-hidden="true">
-    <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" focusable="false">
-      <defs>
-        <path id="rf-leaf" d="M0 0 C28 -52 74 -74 122 -68 C98 -24 56 6 0 0 Z"/>
-        <g id="rf-fern" fill="none" stroke-linecap="round">
-          <path d="M0 0 C-6 -42 -22 -74 -48 -96" stroke-width="5"/>
-          <path d="M0 0 C0 -48 -4 -84 -16 -112" stroke-width="5"/>
-          <path d="M0 0 C8 -46 20 -80 42 -102" stroke-width="5"/>
-          <path d="M0 0 C16 -36 38 -60 66 -74" stroke-width="4"/>
-          <path d="M0 0 C-18 -32 -42 -52 -70 -62" stroke-width="4"/>
-        </g>
-      </defs>
-      <rect width="1200" height="260" fill="var(--rain-sky)"/>
-      <circle cx="1010" cy="46" r="86" fill="var(--accent)" opacity=".16"/>
-      <circle cx="190" cy="30" r="60" fill="var(--accent)" opacity=".10"/>
-
-      <!-- far canopy -->
-      <path d="M0 168 Q120 118 260 150 T540 140 T820 152 T1200 132 V260 H0 Z" fill="var(--rain-far)" opacity=".8"/>
-      <use href="#rf-leaf" fill="var(--rain-far)" transform="translate(70 176) rotate(-24) scale(1.15)"/>
-      <use href="#rf-leaf" fill="var(--rain-far)" transform="translate(430 162) rotate(-8) scale(1.3)"/>
-      <use href="#rf-leaf" fill="var(--rain-far)" transform="translate(1130 170) rotate(196) scale(1.2)"/>
-
-      <!-- corner web -->
-      <g stroke="var(--muted)" stroke-width="1.6" opacity=".45" fill="none">
-        <path d="M0 0 L118 44 M0 0 L76 92 M0 0 L22 122"/>
-        <path d="M14 66 Q34 44 62 58 M8 96 Q44 66 88 74 M40 28 Q52 52 44 84"/>
-      </g>
-
-      <!-- hanging vines -->
-      <g fill="none" stroke="var(--rain-vine)" stroke-width="5" stroke-linecap="round">
-        <path d="M96 -6 C84 52 118 92 100 150"/>
-        <path d="M286 -6 C300 40 268 78 288 124"/>
-        <path d="M958 -6 C944 48 982 84 962 138"/>
-        <path d="M1118 -6 C1130 44 1098 88 1116 146"/>
-      </g>
-      <use href="#rf-leaf" fill="var(--rain-leaf)" transform="translate(100 62) rotate(38) scale(.42)"/>
-      <use href="#rf-leaf" fill="var(--rain-leaf)" transform="translate(104 118) rotate(158) scale(.38)"/>
-      <use href="#rf-leaf" fill="var(--rain-leaf)" transform="translate(284 52) rotate(150) scale(.4)"/>
-      <use href="#rf-leaf" fill="var(--rain-leaf)" transform="translate(960 66) rotate(24) scale(.44)"/>
-      <use href="#rf-leaf" fill="var(--rain-leaf)" transform="translate(966 122) rotate(166) scale(.36)"/>
-      <use href="#rf-leaf" fill="var(--rain-leaf)" transform="translate(1114 84) rotate(150) scale(.42)"/>
-
-      <!-- mid foliage -->
-      <path d="M0 208 Q160 162 340 192 T700 186 T1200 196 V260 H0 Z" fill="var(--rain-mid)"/>
-      <use href="#rf-leaf" fill="var(--rain-leaf)" transform="translate(-18 226) rotate(-38) scale(1.9)"/>
-      <use href="#rf-leaf" fill="var(--rain-mid)" transform="translate(1218 222) rotate(218) scale(2)"/>
-      <use href="#rf-leaf" fill="var(--rain-leaf)" opacity=".85" transform="translate(560 214) rotate(-16) scale(1.25)"/>
-
-      <!-- spider on its thread -->
-      <line x1="760" y1="-4" x2="760" y2="80" stroke="var(--muted)" stroke-width="2"/>
-      <g stroke="var(--rain-spider)" stroke-width="7" stroke-linecap="round" fill="none">
-        <path d="M748 92 C722 76 706 58 700 36"/>
-        <path d="M746 100 C716 94 696 82 684 62"/>
-        <path d="M746 110 C718 112 698 122 686 140"/>
-        <path d="M750 120 C728 132 716 148 712 168"/>
-        <path d="M772 92 C798 76 814 58 820 36"/>
-        <path d="M774 100 C804 94 824 82 836 62"/>
-        <path d="M774 110 C802 112 822 122 834 140"/>
-        <path d="M770 120 C792 132 804 148 808 168"/>
-      </g>
-      <ellipse cx="760" cy="126" rx="27" ry="36" fill="var(--rain-spider)"/>
-      <circle cx="760" cy="92" r="16" fill="var(--rain-spider)"/>
-      <circle cx="751" cy="118" r="4.5" fill="var(--accent)" opacity=".55"/>
-      <circle cx="769" cy="118" r="4.5" fill="var(--accent)" opacity=".55"/>
-      <circle cx="760" cy="136" r="4" fill="var(--accent)" opacity=".4"/>
-
-      <!-- near ground ferns -->
-      <path d="M0 240 Q220 214 460 234 T920 230 T1200 238 V260 H0 Z" fill="var(--rain-near)"/>
-      <use href="#rf-fern" stroke="var(--rain-near)" transform="translate(168 262)"/>
-      <use href="#rf-fern" stroke="var(--rain-near)" transform="translate(640 264) scale(.85)"/>
-      <use href="#rf-fern" stroke="var(--rain-near)" transform="translate(1046 262) scale(1.05)"/>
-      <use href="#rf-leaf" fill="var(--rain-near)" transform="translate(330 262) rotate(-30) scale(1.15)"/>
-      <use href="#rf-leaf" fill="var(--rain-near)" transform="translate(900 264) rotate(202) scale(1.1)"/>
-    </svg>
-  </div>
 </main>
 
 <script>
