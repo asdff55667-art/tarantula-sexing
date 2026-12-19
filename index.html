@@ -446,7 +446,7 @@ a{color:var(--accent)}
   <section class="card" aria-label="範例說明圖">
     <h2>範例說明</h2>
     <h3>位置示意（自繪，非實物）</h3>
-    <svg class="diagram" viewBox="0 42 520 523" role="img" aria-label="蛻皮腹部內側示意：腹部寬而圓，頭胸部方向朝上；靠近頭胸部的第一對前書肺分得較開，兩片之間的生殖溝橫線與第一對前書肺中心同一水平高度、互相平行，儲精囊基部就在這條生殖溝上、由基部朝頭胸部方向延伸，編號一與二在腹部外側以引線指向書肺，書肺上沒有圓點；下方的後書肺不要標">
+    <svg class="diagram" viewBox="0 42 520 692" role="img" aria-label="蛻皮腹部內側示意：腹部寬而圓，頭胸部方向朝上；靠近頭胸部的第一對前書肺分得較開，兩片之間的生殖溝橫線與第一對前書肺中心同一水平高度、互相平行，儲精囊基部就在這條生殖溝上、由基部朝頭胸部方向延伸，編號一與二在腹部外側以引線指向書肺，書肺上沒有圓點；下方的後書肺不要標；圖的正下方有一支手電筒燈源往上照，讓蛻皮透光，儲精囊的輪廓因此更清楚">
       <defs>
         <radialGradient id="diag-abdomen" cx="50%" cy="38%" r="75%">
           <stop offset="0%" stop-color="#f3ddba"/>
@@ -468,6 +468,25 @@ a{color:var(--accent)}
           <circle cx="19" cy="18" r="1.2" fill="#8a6a44" opacity=".2"/>
           <path d="M13 4 l3 -3 M22 24 l3 -3" stroke="#8a6a44" stroke-width="1.1" opacity=".18" stroke-linecap="round"/>
         </pattern>
+        <radialGradient id="diag-backlight" cx="50%" cy="62%" r="65%">
+          <stop offset="0%" stop-color="#ffeeb8" stop-opacity=".85"/>
+          <stop offset="55%" stop-color="#ffdf8e" stop-opacity=".38"/>
+          <stop offset="100%" stop-color="#ffdf8e" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="diag-sperm-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff6d8" stop-opacity=".95"/>
+          <stop offset="60%" stop-color="#ffe9a8" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#ffe9a8" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="diag-lamp-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff3c4" stop-opacity=".95"/>
+          <stop offset="55%" stop-color="#ffd968" stop-opacity=".45"/>
+          <stop offset="100%" stop-color="#ffd968" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="diag-light-cone" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#ffd968" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#ffd968" stop-opacity=".04"/>
+        </linearGradient>
         <clipPath id="diag-abdomen-clip">
           <path d="M260 104 C160 104 74 168 64 282 C56 378 100 472 182 508 C230 529 290 529 338 508 C420 472 464 378 456 282 C446 168 360 104 260 104 Z"/>
         </clipPath>
@@ -485,6 +504,10 @@ a{color:var(--accent)}
         <path d="M14 60 Q32 40 56 50 M8 86 Q40 58 80 66"/>
       </g>
 
+      <!-- light cone from the lamp below, fanning up behind the molt;
+           the abdomen covers its centre, the edges show around it -->
+      <polygon points="260,598 84,318 436,318" fill="url(#diag-light-cone)" aria-hidden="true"/>
+
       <!-- abdomen: wide and rounded, inner side only (no cephalothorax / legs) -->
       <path d="M260 104 C160 104 74 168 64 282 C56 378 100 472 182 508 C230 529 290 529 338 508 C420 472 464 378 456 282 C446 168 360 104 260 104 Z"
             fill="url(#diag-abdomen)" stroke="#a37c4c" stroke-width="4" stroke-linejoin="round"/>
@@ -498,6 +521,12 @@ a{color:var(--accent)}
         </g>
         <path d="M260 120 C172 120 92 178 82 284 C75 370 114 456 190 490 C234 509 286 509 330 490 C406 456 445 370 438 284 C428 178 348 120 260 120 Z"
               fill="none" stroke="#fff3d6" stroke-width="2" opacity=".5"/>
+      </g>
+
+      <!-- backlight wash: light from below shining through the molt,
+           so the whole abdomen glows translucent -->
+      <g clip-path="url(#diag-abdomen-clip)" aria-hidden="true">
+        <ellipse cx="260" cy="360" rx="215" ry="245" fill="url(#diag-backlight)"/>
       </g>
 
       <!-- posterior book lungs (muted: do not mark) -->
@@ -543,6 +572,10 @@ a{color:var(--accent)}
            below it. Endpoints meet the inner edge of each lung. -->
       <path d="M192 256 Q260 261 328 256" fill="none" stroke="#9a7648" stroke-width="4" stroke-linecap="round" opacity=".7"/>
       <path d="M192 263 Q260 268 328 263" fill="none" stroke="#f3e0ba" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+
+      <!-- glow behind the spermatheca: backlit through the molt, its
+           denser silhouette stands out against the translucent skin -->
+      <ellipse cx="260" cy="228" rx="92" ry="64" fill="url(#diag-sperm-glow)" aria-hidden="true"/>
 
       <!-- spermatheca: short rounded paired lobes in the wide gap between
            the anterior book lungs; the fused base sits ON the epigastric
@@ -591,6 +624,28 @@ a{color:var(--accent)}
         <text x="482" y="261.5" fill="#7a3b2e">2</text>
       </g>
 
+      <!-- light source below the molt: a torch shining up so the molt
+           turns translucent and the spermatheca silhouette shows -->
+      <g aria-hidden="true">
+        <g fill="none" stroke="#e8a83e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M222 592 C120 550 58 470 58 384" stroke-dasharray="1 9"/>
+          <path d="M47 400 L58 378 L69 400"/>
+          <path d="M298 592 C400 550 462 470 462 384" stroke-dasharray="1 9"/>
+          <path d="M451 400 L462 378 L473 400"/>
+          <path d="M226 586 L192 544"/>
+          <path d="M294 586 L328 544"/>
+        </g>
+        <circle cx="260" cy="598" r="46" fill="url(#diag-lamp-glow)"/>
+        <g stroke="#8a5f30" stroke-width="2.6" stroke-linejoin="round">
+          <path d="M230 596 L290 596 L280 620 L240 620 Z" fill="#f2b544"/>
+          <ellipse cx="260" cy="596" rx="30" ry="8" fill="#fff3c4"/>
+          <rect x="245" y="620" width="30" height="54" rx="9" fill="#3d5a45"/>
+        </g>
+        <circle cx="260" cy="640" r="5.5" fill="#ffd968"/>
+        <rect x="86" y="686" width="348" height="38" rx="19" fill="var(--card)" stroke="var(--accent)" stroke-width="1.6"/>
+        <text x="260" y="711" font-size="17" font-weight="700" text-anchor="middle" fill="currentColor">燈源放下方，往上照讓蛻皮透光</text>
+      </g>
+
       <!-- labels -->
       <g font-size="17" font-weight="700" text-anchor="middle" fill="currentColor">
         <rect x="178" y="48" width="164" height="35" rx="17" fill="var(--card)" stroke="var(--line)"/>
@@ -612,6 +667,7 @@ a{color:var(--accent)}
       <li><span class="swatch" style="background:#d29c58"></span><span><strong>儲精囊（母蛛）</strong>由生殖溝基部朝頭胸部方向向內延伸；圖中是基部融合的一對，判讀重點是它是否明確連到生殖溝基部。</span></li>
       <li><span class="swatch" style="background:#ddc48d"></span><span><strong>生殖溝</strong>是兩片前書肺之間的橫溝，與第一對前書肺同一水平高度、互相平行；儲精囊的基部就在這條溝上。</span></li>
       <li><span class="swatch" style="background:#b3a07c"></span><span><strong>後書肺</strong>在更下方（虛線框），<strong>不要標這一對</strong>。</span></li>
+      <li><span class="swatch" style="background:#ffd968"></span><span><strong>燈源放下方往上照</strong>：拍攝時把手電筒或手機閃光燈放在蛻皮<strong>下方</strong>往上打光，讓蛻皮透光；儲精囊比周圍蛻皮厚，會以較深的剪影浮現，輪廓比正面打光清楚得多。</span></li>
     </ul>
     <div class="variant-row" aria-label="儲精囊常見形狀">
       <figure class="variant" style="margin:0">
@@ -678,7 +734,7 @@ a{color:var(--accent)}
     <h3>補拍指引（拒判或看不清時）</h3>
     <ol>
       <li>用剛蛻下、還柔軟的蛻皮，輕輕展開腹部內側，讓兩片前書肺與生殖溝一起入鏡並占滿畫面；乾硬蛻皮可先以微濕環境軟化再展開（勿浸泡到變形）。</li>
-      <li>手機貼近拍生殖溝特寫，點按對焦在溝上，避免過曝反光；側光比直射閃光更容易看出囊體輪廓。</li>
+      <li>把手電筒或手機閃光燈放在蛻皮<strong>下方往上照</strong>，讓蛻皮透光，儲精囊會以較深的剪影浮現；再貼近拍生殖溝特寫，點按對焦在溝上，避免正面直射造成過曝反光。</li>
       <li>幼體太小時儲精囊可能尚未發育成形，等下一次蛻皮再判，不要硬判。</li>
       <li>活蛛不要翻身拍照；直接等蛻皮，用蛻皮內側判讀。</li>
     </ol>
@@ -745,7 +801,7 @@ function showResult(kind, verdict, html){
 function hideResult(){ el('result').className = 'result'; }
 
 var RETAKE = '<ul><li>展開蛻皮內側，讓兩片前書肺與生殖溝占滿畫面</li>' +
-  '<li>貼近拍生殖溝特寫，對焦在溝上，改用側光避免反光</li>' +
+  '<li>把燈源放在蛻皮下方往上照，讓蛻皮透光，再貼近拍生殖溝特寫、對焦在溝上</li>' +
   '<li>幼體太小就等下一次蛻皮，儲精囊可能還沒成形</li></ul>';
 
 /* ---------- image geometry ---------- */
