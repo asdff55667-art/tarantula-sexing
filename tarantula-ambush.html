@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>伏擊之夜｜捕鳥蛛捕食小遊戲</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101813;color:#f9f0df;font:16px system-ui,sans-serif}main{width:min(100%,740px);margin:auto;padding:16px}h1{font-size:clamp(2rem,6vw,3.5rem);margin:6px 0;color:#f7d594}p{margin:8px 0;line-height:1.5}.tag{font-size:.88rem;letter-spacing:.12em;color:#b8d7b6}.hud{display:flex;justify-content:space-between;gap:10px;margin:14px 0 8px;font-variant-numeric:tabular-nums}.hud b{color:#ffe2a3}canvas{display:block;width:100%;height:auto;border-radius:16px;background:#26332b;border:1px solid #6a7857;touch-action:manipulation}.actions{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:12px}button{font:inherit;font-weight:750;min-height:50px;border-radius:12px;border:1px solid #8a936e;background:#283c2d;color:#fff;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}#strike{background:#f3c774;color:#262017;border-color:#f3c774}#strike:disabled{opacity:.5;cursor:default}#msg{min-height:3em;color:#f6d695}label{display:inline-flex;align-items:center;gap:8px;color:#d5e6cc;margin-top:4px}select{appearance:none;min-height:38px;font:inherit;color:#fff2df;background:#293d30;border:1px solid #879771;border-radius:9px;padding:4px 12px}footer,a{color:#bad3b8;font-size:.9rem}</style>
+<main><header><div class="tag">林地夜間觀察 · 幼蛛成長挑戰</div><h1>伏擊之夜</h1><p>從迷你幼蛛開始，拖曳追捕蟋蟀。捕到 3、7、12 隻時各脫皮一次，最後長成成蛛。</p><label>蜘蛛外觀<select id="skin" aria-label="選擇蜘蛛外觀"><option value="gold">巴西金直間</option><option value="black">巴西黑絲絨</option><option value="red">墨西哥紅膝頭</option><option value="rose">智利火玫瑰</option></select></label></header>
+<div class="hud"><span>捕獲 <b id="score">0 / 16</b></span><span>剩餘 <b id="time">55 秒</b></span><span>防禦 <b id="def">2</b></span><span>階段 <b id="stage">迷你幼蛛</b></span><span hidden>撲空 <b id="miss">0</b></span></div>
+<canvas id="arena" width="640" height="490" aria-label="林地遊戲區：捕鳥蛛守在洞口，蟋蟀會穿過伏擊圈"></canvas>
+<div class="actions"><button id="start">開始遊戲</button><button id="strike" disabled>撲擊</button></div>
+<p id="msg" role="status">手機：拖曳場地移動，按「撲擊」捕捉。電腦：方向鍵移動，空白鍵撲擊。</p>
+<footer><a href="./">返回公母辨識首頁</a><p>真實捕鳥蛛會依生長週期脫皮，不是吃到固定隻數就會脫皮；硬化也不只幾秒。</p></footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), ctx=$('arena').getContext('2d'), W=640,H=490;
+const HOME={x:320,y:280}, GOAL=16, MOLT_AT=[3,7,12], MOLT_SEC=3.8, SOFT_SEC=4, DURATION=55;
+const STAGES=['迷你幼蛛','小幼蛛','亞成蛛','成蛛'], SIZE=[.55,.77,1,1.28], RAD=[89,103,115,128];
+const keys=new Set();let gesture=null;
+const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
+const project=(x,y)=>({x:320+(x-320)*(.77+.29*y/H),y:55+y*.8});
+const unproject=(x,y)=>{const uy=(y-55)/.8;return{x:320+(x-320)/(.77+.29*uy/H),y:uy}};
+const stageSize=(n,y)=>SIZE[n]*(.77+.29*y/H);
+const skins={
+gold:{leg:'#55423a',knee:'#e4bc75',stripe:'#d8b476',body:'#533f38',hair:'#a98c65',cap:'#c69a62'},
+black:{leg:'#343339',knee:'#514e54',stripe:'#36353b',body:'#28282c',hair:'#424147',cap:'#55545a'},
+red:{leg:'#51433e',knee:'#e4783d',stripe:'#ca5731',body:'#402c29',hair:'#725447',cap:'#d3a68e'},
+rose:{leg:'#9d7166',knee:'#ba8b77',stripe:'#c99780',body:'#6a4a46',hair:'#ac7a70',cap:'#d08b83'}
+};let skin='gold',shedSkin=null;
+let s={mode:'idle',elapsed:0,score:0,miss:0,prey:[],cd:0,flash:0,next:0,n:0,stage:0,molt:0,soft:0,stun:0,x:HOME.x,y:HOME.y,walk:null,face:0,gait:0,sheds:[]},prev=0;
+const msg=v=>{if($('msg').textContent!==v)$('msg').textContent=v};
+function hud(){$('score').textContent=s.score+' / '+GOAL;$('time').textContent=Math.ceil(Math.max(0,DURATION-s.elapsed))+' 秒';$('miss').textContent=s.miss;$('stage').textContent=STAGES[s.stage];$('def').textContent=s.soft>0?'1 · 軟殼':String(2+s.stage);$('strike').disabled=s.mode!=='play'||s.stun>0}
+function begin(){shedSkin=null;gesture=null;keys.clear();s={mode:'play',elapsed:0,score:0,miss:0,prey:[],cd:0,flash:0,next:0,n:0,stage:0,molt:0,soft:0,stun:0,x:HOME.x,y:HOME.y,walk:null,face:0,gait:0,sheds:[]};prev=0;$('start').textContent='重新開始';msg('蟋蟀來了，等牠進圈。');hud()}
+function finish(win){s.mode=win?'win':'over';$('start').textContent='再玩一次';msg(win?'成功！你養成成蛛，抓到 16 隻蟋蟀。':'時間到！這回合抓到 '+s.score+' 隻蟋蟀。');hud()}
+const range=()=>s.soft>0?RAD[Math.max(0,s.stage-1)]:RAD[s.stage];
+const distance=p=>Math.hypot(p.x-s.x,p.y-s.y);
+function strike(){if(s.mode!=='play'||s.cd>0||s.stun>0)return;const p=s.prey.filter(p=>distance(p)<=range()).sort((a,b)=>distance(a)-distance(b))[0];s.cd=.62;s.flash=.25;
+if(p){s.target={x:p.x,y:p.y};s.prey=s.prey.filter(q=>q!==p);s.score++;msg('抓到蟋蟀了！');if(s.score===MOLT_AT[s.stage]){shedSkin=skin;s.mode='molt';s.molt=0;s.flash=0;s.walk=null;gesture=null;keys.clear();msg('捕鳥蛛翻身仰躺，準備脫皮。倒數暫停。')}else if(s.score>=GOAL)finish(true);}
+else{s.target=null;s.miss++;s.cd=.95;msg('撲空了。等蟋蟀進圈再試。')}hud()}
+function spawn(){const i=s.n++, dir=i%2===0?1:-1;const lanes=[273,237,162,314,278,333];s.prey.push({x:dir>0?-26:666,y:lanes[i%lanes.length],base:lanes[i%lanes.length],dir,v:145+(i%5)*15,phase:i*2.3})}
+function update(dt){if(s.mode==='molt'){s.molt+=dt;if(s.molt>=MOLT_SEC){s.sheds.push({x:s.x,y:s.y,face:s.face,skin:shedSkin,stage:s.stage});s.stage++;
+s.x=clamp(s.x+45,50,590);s.y=clamp(s.y-15,48,442);
+s.mode='play';s.soft=SOFT_SEC;s.cd=0;msg('站起來了！外殼還軟，小心別讓蟋蟀撞到。');hud()}else if(s.molt>=1&&s.molt-dt<1)msg('正從舊皮慢慢抽出腳。');return}if(s.mode!=='play'){s.flash=Math.max(0,s.flash-dt);return}const hadSoft=s.soft>0;s.soft=Math.max(0,s.soft-dt);s.stun=Math.max(0,s.stun-dt);if(hadSoft&&s.soft===0){s.stun=0;msg('外殼硬化！防禦提升，伏擊圈變大。')}s.elapsed+=dt;if(s.elapsed>=DURATION){finish(false);return}s.cd=Math.max(0,s.cd-dt);s.flash=Math.max(0,s.flash-dt);
+let dx=(keys.has('arrowright')||keys.has('d')?1:0)-(keys.has('arrowleft')||keys.has('a')?1:0);
+let dy=(keys.has('arrowdown')||keys.has('s')?1:0)-(keys.has('arrowup')||keys.has('w')?1:0);
+if(!dx&&!dy&&s.walk){dx=s.walk.x-s.x;dy=s.walk.y-s.y;if(Math.hypot(dx,dy)<3){s.walk=null;dx=dy=0}}
+const dist=Math.hypot(dx,dy);if(dist>0&&s.stun===0){const step=(s.soft>0?125:215)*dt,k=s.walk?Math.min(step,dist):step;s.x=clamp(s.x+dx/dist*k,50,590);s.y=clamp(s.y+dy/dist*k,48,442);s.face=Math.atan2(dx,-dy);s.gait+=k/13;}
+
+if(s.elapsed>=s.next){spawn();s.next+=1.55}for(const p of s.prey){p.x+=p.v*p.dir*dt;p.y=p.base+Math.sin(p.x/45+p.phase)*15}if(s.soft>0)for(const p of s.prey){if(!p.bumped&&distance(p)<27){p.bumped=true;s.stun=.8;msg('軟殼期被撞到了！暫時不能撲擊。')}}s.prey=s.prey.filter(p=>p.x>-40&&p.x<680);hud()}
+function ellipse(x,y,rx,ry,color){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}
+function line(points,c,w){ctx.beginPath();ctx.moveTo(...points[0]);for(const p of points.slice(1))ctx.lineTo(...p);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke()}
+function radial(x,y,rx,ry,light,dark){ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);const g=ctx.createRadialGradient(-.3,-.38,.07,.06,.08,1.09);g.addColorStop(0,light);g.addColorStop(.68,dark);g.addColorStop(1,'#201716');ellipse(0,0,1,1,g);ctx.restore()}
+function spider(x,y,t,opt={}){const c=skins[opt.skin||skin];ctx.save();ctx.translate(x,y);ctx.scale(1,.82);ctx.rotate(opt.angle||0);ctx.scale(opt.scale||1,(opt.scale||1)*(opt.flip??1));ctx.globalAlpha=opt.alpha??1;ellipse(2,25,53,32,'#10120fcc');for(const side of [-1,1])for(let i=0;i<4;i++){const z=opt.walking?Math.sin(s.gait+i*Math.PI+side*.8)*13:Math.sin(t*26+i*2)*s.flash*12;const p=[[side*13,2+i*8],[side*(34+i*5),-34+i*20],[side*(65+i*4),-51+i*32+z],[side*(76+i*3),-40+i*35+z]];line(p,'#1b1513',14);line(p,c.leg,8);ellipse(...p[1],7,7,c.knee);line([p[1],[(2*p[1][0]+p[2][0])/3,(2*p[1][1]+p[2][1])/3]],c.stripe,4)}
+radial(0,31,30,35,c.hair,c.body);radial(0,-2,24,26,c.cap,c.body);if(opt.belly){ellipse(0,28,18,23,'#bd9270');ellipse(0,0,13,16,'#cca47c');for(const n of [-1,1]){ellipse(n*8,20,4,6,'#775647');ellipse(n*8,31,4,6,'#775647')}}else for(const a of [-7,-2,3,8])ellipse(a,-16,1.8,2.5,'#18120f');ctx.restore()}
+function cricket(p,t){ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.dir,1);const n=Math.sin(t*30+p.phase)*4;line([[-20,13],[-9,-9],[6,3],[14,13+n]],'#d9cd65',3);line([[11,0],[20,-12],[29,-15]],'#e4db8e',1.7);line([[11,2],[24,3],[31,1]],'#e4db8e',1.7);ellipse(-4,0,16,8,'#a8a748');ellipse(-7,-2,11,4,'#d2c875');ellipse(12,0,6,6,'#d6c479');ellipse(14,-2,1.4,1.4,'#261e14');ctx.restore()}
+const rocks=Array.from({length:72},(_,i)=>[(83*i+23)%640,(197*i+11)%490,2+i%5,i%3]);
+function draw(t){const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#40533a');bg.addColorStop(1,'#203027');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#101d17';ctx.fillRect(0,0,W,46);
+ctx.beginPath();for(const [i,xy] of [[0,0],[640,0],[640,490],[0,490]].entries()){const q=project(...xy);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}ctx.closePath();ctx.fillStyle='#40513a';ctx.fill();
+for(const [x,y,r,i] of rocks){const q=project(x,y);ellipse(q.x+2,q.y+2,r*2,r*.75,'#263127');ellipse(q.x,q.y,r*1.6,r*.65,['#69765a','#324632','#586042'][i]);}
+for(let i=0;i<12;i++){const x=(i*107+7)%W,y=i%2?450:59;ctx.save();ctx.translate(x,y);ctx.rotate(i*.7);ellipse(0,0,23,8,'#777044');line([[-16,0],[18,0]],'#5b5939',1);ctx.restore()}
+ellipse(325,344,93,47,'#293023');ellipse(325,345,72,36,'#141b15');const me=project(s.x,s.y), inRange=s.mode==='play'&&s.prey.some(p=>distance(p)<=range());
+ctx.beginPath();ctx.ellipse(me.x,me.y,range()*(.77+.29*s.y/H),range()*.8,0,0,Math.PI*2);ctx.fillStyle=inRange?'#ffe19524':'#d6dbaa12';ctx.fill();ctx.setLineDash([7,7]);ctx.strokeStyle=inRange?'#ffe195':'#c6d6ab9c';ctx.lineWidth=inRange?4:2;ctx.stroke();ctx.setLineDash([]);
+for(const q of s.sheds){const p=project(q.x,q.y);spider(p.x,p.y,t,{angle:Math.PI+q.face,flip:-1,belly:true,alpha:.39,skin:q.skin,scale:stageSize(q.stage,q.y)})}
+const f=s.target&&s.flash>0?Math.sin(Math.PI*(s.flash/.25))*.9:0;
+const drawSpider=()=>{
+ if(s.mode==='molt'){
+ const m=s.molt,turn=Math.min(1,m/.7),slide=clamp((m-1.1)/1.75,0,1),stand=clamp((m-2.85)/.8,0,1);
+ if(m>=1.1)spider(me.x,me.y,t,{angle:Math.PI+s.face,belly:true,flip:-1,alpha:.44,skin:shedSkin,scale:stageSize(s.stage,s.y)});
+ const pos=project(s.x+slide*(clamp(s.x+45,50,590)-s.x),s.y+slide*(clamp(s.y-15,48,442)-s.y));
+ const scale=stageSize(s.stage,s.y)*(1-slide)+stageSize(s.stage+1,s.y)*slide;
+ spider(pos.x,pos.y,t,{angle:s.face+Math.PI*turn*(1-stand),flip:(turn<1?Math.cos(Math.PI*turn):(-1+stand*2))||.02,belly:turn>.5&&stand<.5,scale});
+ }else{
+ const target=s.target?project(s.target.x,s.target.y):me;
+ const a=f>0?Math.atan2(target.x-me.x,-(target.y-me.y)):s.face;
+ spider(me.x+(target.x-me.x)*f,me.y+(target.y-me.y)*f,t,{angle:a,scale:stageSize(s.stage,s.y),alpha:s.soft>0?.77:1,walking:s.mode==='play'&&(!!s.walk||keys.size>0)&&!s.stun});
+ }};
+const sprites=s.prey.map(p=>({y:p.y,draw:()=>{const q=project(p.x,p.y);cricket({...p,x:q.x,y:q.y},t)}}));
+sprites.push({y:s.y,draw:drawSpider});sprites.sort((a,b)=>a.y-b.y).forEach(p=>p.draw());
+if(s.soft>0){ctx.fillStyle='#2e221bec';ctx.fillRect(12,12,183,49);ctx.font='bold 19px system-ui';ctx.fillStyle='#ffe1a0';ctx.textAlign='left';ctx.fillText('外殼硬化 '+Math.ceil(s.soft)+' 秒',22,43);}
+if(s.mode!=='play'){ctx.fillStyle='#111b16c4';ctx.fillRect(0,0,W,102);ctx.fillStyle='#fff0c8';ctx.font='bold 29px system-ui';ctx.textAlign='center';ctx.fillText(s.mode==='win'?'伏擊成功':s.mode==='over'?'時間到':s.mode==='molt'?'仰躺脫皮中':'等待獵物靠近',W/2,59)}}
+function loop(ms){const dt=prev?Math.min((ms-prev)/1000,.1):0;prev=ms;update(dt);draw(ms/1000);requestAnimationFrame(loop)}
+$('skin').addEventListener('change',e=>{if(Object.hasOwn(skins,e.target.value))skin=e.target.value});
+$('start').addEventListener('click',begin);$('strike').addEventListener('click',strike);const arena=$('arena'), pos=e=>{const r=arena.getBoundingClientRect();const p=unproject((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height);return{x:clamp(p.x,50,590),y:clamp(p.y,48,442)}};
+arena.addEventListener('pointerdown',e=>{if(s.mode!=='play'||gesture||e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false};arena.setPointerCapture(e.pointerId)});
+arena.addEventListener('pointermove',e=>{if(s.mode!=='play'||gesture?.id!==e.pointerId)return;if(Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>5)gesture.drag=true;if(gesture.drag)s.walk=pos(e)});
+arena.addEventListener('pointerup',e=>{if(gesture?.id!==e.pointerId)return;if(gesture.drag)s.walk=pos(e);else if(s.mode==='play')s.walk=pos(e);gesture=null});
+arena.addEventListener('pointercancel',e=>{if(gesture?.id===e.pointerId){gesture=null;s.walk=null}});
+const moves=['arrowright','arrowleft','arrowup','arrowdown','w','a','s','d'];
+window.addEventListener('keydown',e=>{if(s.mode!=='play'||e.target.tagName==='SELECT')return;
+const k=e.key.toLowerCase();if(moves.includes(k)){e.preventDefault();s.walk=null;keys.add(k);}
+else if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)strike()}});
+window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+window.addEventListener('blur',()=>keys.clear());
+document.addEventListener('visibilitychange',()=>{prev=0;keys.clear()});
+hud();requestAnimationFrame(loop);
+</script></html>
